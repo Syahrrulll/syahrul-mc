@@ -1,0 +1,16 @@
+name: Rename site file
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git mv syahrul-mc.html index.html
+          git rm .github/workflows/rename.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -m "Rename syahrul-mc.html to index.html"
+          git push
